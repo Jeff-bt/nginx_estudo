@@ -1,0 +1,12 @@
+services:
+  nginx:
+    image: nginx
+    volumes:
+    - ./templates:/etc/nginx/templates
+    - ./confi.d:/etc/nginx/conf.d
+    - ./nginx.conf:/etc/nginx/nginx.conf
+    ports:
+    - "9999:80"
+    environment:
+    - NGINX_HOST=localhost
+    - NGINX_PORT=80
